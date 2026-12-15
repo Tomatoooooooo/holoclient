@@ -6,9 +6,11 @@ from holoclient.errors import HolodexParseError
 
 REQUIRED = ("id", "title", "type", "status", "channel")
 
+
 def _dt(s: str | None) -> datetime | None:
     """Turn '2026-12-01T12:00:00.000Z' into a timezone-aware datetime."""
-    return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
+    return datetime.fromisoformat(s) if s else None
+
 
 @dataclass(frozen=True)
 class Stream:
@@ -36,7 +38,7 @@ def parse_video(raw: dict) -> Stream:
 
     try:
         if missing:
-            raise HolodexParseError(f"video {raw.get('id','?')} missing {missing}")
+            raise HolodexParseError(f"video {raw.get('id', '?')} missing {missing}")
         channel = raw["channel"]
         return Stream(
             id=raw["id"],
@@ -52,8 +54,9 @@ def parse_video(raw: dict) -> Stream:
             start_actual=_dt(raw.get("start_actual")),
             end_actual=_dt(raw.get("end_actual")),
         )
-    except (KeyError,TypeError,ValueError) as exc:
-        raise HolodexParseError(f"video {raw.get('id','?')}: {exc!r}") from exc
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HolodexParseError(f"video {raw.get('id', '?')}: {exc!r}") from exc
+
 
 def parse_videos(raws: Iterable[dict]) -> list[Stream]:
     return [parse_video(r) for r in raws]
