@@ -1,7 +1,7 @@
 [project]
 name = "holoclient"
 version = "0.1.0"
-description = "Pull Holodex + YouTube stream data into a DuckDB warehouse"
+description = "Pull Holodex + YouTube stream data into a DuckDB warehouse!"
 readme = "README.md"
 authors = [
     { name = "Calvin Windmiller", email = "calvin.windmiller.kolster@gmail.com" }
