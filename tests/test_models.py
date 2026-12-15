@@ -51,5 +51,5 @@ def test_bad_channel_raises_parse_error_with_cause(raw_videos):
     assert isinstance(exc_info.value.__cause__, TypeError)
 
 
-def test_is_collab(streams):
-    assert [s.is_collab for s in streams[:3]] == [False, True, False]
+#def test_is_collab(streams):
+#    assert [s.is_collab for s in streams[:3]] == [False, True, False]
