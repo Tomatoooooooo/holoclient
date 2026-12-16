@@ -29,7 +29,8 @@ class Stream:
 
     @property
     def is_collab(self) -> bool:
-        return "collab" in self.title.lower()
+        title = self.title.lower()
+        return "collab" in title or "コラボ" in title
 
 
 def parse_video(raw: dict) -> Stream:
