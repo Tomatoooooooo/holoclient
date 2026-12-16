@@ -5,6 +5,8 @@ version = "0.1.0"
 description = "Pull Holodex + YouTube stream data into a DuckDB warehouse."
 
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Calvin Windmiller", email = "calvin.windmiller.kolster@gmail.com" }
 ]
