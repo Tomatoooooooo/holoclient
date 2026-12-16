@@ -1,12 +1,15 @@
+import logging
 import os
 from collections.abc import Iterator
 from typing import Any
 
 import requests
 
-from holoclient.errors import MissingAPIKeyError
+from holoclient.errors import HolodexParseError, MissingAPIKeyError
 from holoclient.http import RateLimiter, make_session
 from holoclient.models import Stream, parse_video
+
+logger = logging.getLogger(__name__)
 
 BASE_URL = "https://holodex.net/api/v2"
 PAGE_LIMIT = 50  # Holodex's max page size
@@ -55,4 +58,9 @@ class HolodexClient:
             **kw,
         )
         for raw in raws:
-            yield parse_video(raw)
+            try:
+                stream = parse_video(raw)
+            except HolodexParseError as exc:
+                logger.warning("skipping record: %s", exc)
+                continue
+            yield stream
