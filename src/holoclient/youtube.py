@@ -1,6 +1,7 @@
 import os
 from collections.abc import Iterable, Iterator
 from itertools import batched
+from typing import Any
 
 import requests
 
@@ -25,7 +26,7 @@ class YouTubeClient:
         self.session = session or make_session()
         self.limiter = RateLimiter(0.1)
 
-    def video_stats(self, video_ids: Iterable[str]) -> Iterator[dict]:
+    def video_stats(self, video_ids: Iterable[str]) -> Iterator[dict[str, Any]]:
         for chunk in batched(video_ids, MAX_IDS, strict=False):
             self.limiter.wait()
             resp = self.session.get(
@@ -37,7 +38,8 @@ class YouTubeClient:
             )
             resp.raise_for_status()
             for item in resp.json().get("items", []):
-                s = item["statistics"]  # counts arrive as strings
+                # counts arrive as strings; statistics can be absent entirely
+                s = item.get("statistics", {})
                 yield {
                     "video_id": item["id"],
                     "view_count": _int(s.get("viewCount")),

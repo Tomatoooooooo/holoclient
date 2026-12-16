@@ -39,7 +39,7 @@ class HolodexClient:
 
     def iter_videos(
         self, *, max_pages: int | None = None, **filters: Any
-    ) -> Iterator[dict]:
+    ) -> Iterator[dict[str, Any]]:
         """Yield raw video dicts page by page until a page comes back short."""
         offset, pages = 0, 0
         while True:

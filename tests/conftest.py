@@ -14,8 +14,8 @@ DATA = Path(__file__).parent
 
 @pytest.fixture
 def raw_videos() -> list[dict]:
-    # the first 3 records are the hand-edited cases the tests rely on
-    return json.loads((DATA / "videos.json").read_text(encoding="utf-8"))[:3]
+    # 3 real Holodex records, hand-edited into the cases the tests rely on
+    return json.loads((DATA / "videos.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture

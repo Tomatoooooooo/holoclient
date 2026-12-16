@@ -23,23 +23,22 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "ipykernel>=7.4.0",
-    "jupyter>=1.1.1",
     "mypy>=2.4.1",
-    "pandas>=3.1.2",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "python-dotenv>=1.2.4",
     "responses>=0.26.3",
     "ruff>=0.17.7",
     "types-requests>=2.33.0.20261030",
 ]
 
-[tool.ruff]                    # D3
+[tool.ruff]
 line-length = 88
 
 [tool.ruff.lint]
 extend-select = ["E", "F", "I", "B", "UP"]
 
-[tool.pytest.ini_options]      # D3
+[tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.mypy]
+files = ["src", "tests"]

@@ -1,6 +1,7 @@
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 from holoclient.errors import HolodexParseError
 
@@ -33,13 +34,12 @@ class Stream:
         return "collab" in title or "コラボ" in title
 
 
-def parse_video(raw: dict) -> Stream:
-    """Build a Stream from one Holodex video record"""
+def parse_video(raw: dict[str, Any]) -> Stream:
+    """Build a Stream from one Holodex video record."""
     missing = [k for k in REQUIRED if k not in raw]
-
+    if missing:
+        raise HolodexParseError(f"video {raw.get('id', '?')} missing {missing}")
     try:
-        if missing:
-            raise HolodexParseError(f"video {raw.get('id', '?')} missing {missing}")
         channel = raw["channel"]
         return Stream(
             id=raw["id"],
@@ -59,5 +59,5 @@ def parse_video(raw: dict) -> Stream:
         raise HolodexParseError(f"video {raw.get('id', '?')}: {exc!r}") from exc
 
 
-def parse_videos(raws: Iterable[dict]) -> list[Stream]:
+def parse_videos(raws: Iterable[dict[str, Any]]) -> list[Stream]:
     return [parse_video(r) for r in raws]

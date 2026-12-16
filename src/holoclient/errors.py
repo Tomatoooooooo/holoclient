@@ -1,4 +1,6 @@
-# define the errors for the holodex
+"""Exceptions raised by holoclient."""
+
+
 class HolodexError(Exception):
     """Base class for every error this package raises."""
 

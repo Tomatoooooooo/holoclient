@@ -1,5 +1,6 @@
 from collections.abc import Iterable
-from dataclasses import asdict
+from dataclasses import fields
+from typing import Any
 
 import duckdb
 
@@ -29,20 +30,8 @@ CREATE TABLE IF NOT EXISTS video_stats (
 );
 """
 
-COLS = [
-    "id",
-    "title",
-    "type",
-    "status",
-    "channel_id",
-    "channel_name",
-    "topic_id",
-    "duration",
-    "published_at",
-    "available_at",
-    "start_actual",
-    "end_actual",
-]
+# Stream's fields, in order: they must match the streams table's columns
+COLS = [f.name for f in fields(Stream)]
 
 
 def init_schema(con: duckdb.DuckDBPyConnection) -> None:
@@ -53,7 +42,7 @@ def upsert_streams(con: duckdb.DuckDBPyConnection, streams: Iterable[Stream]) ->
     # De-duplicate by id first: DuckDB won't promise which of two
     # same-key rows in ONE insert wins.
     unique = {s.id: s for s in streams}
-    rows = [tuple(asdict(s)[c] for c in COLS) for s in unique.values()]
+    rows = [tuple(getattr(s, c) for c in COLS) for s in unique.values()]
     if not rows:
         return 0
     updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in COLS if c != "id")
@@ -66,7 +55,9 @@ def upsert_streams(con: duckdb.DuckDBPyConnection, streams: Iterable[Stream]) ->
     return len(rows)
 
 
-def upsert_stats(con: duckdb.DuckDBPyConnection, stats: Iterable[dict]) -> int:
+def upsert_stats(
+    con: duckdb.DuckDBPyConnection, stats: Iterable[dict[str, Any]]
+) -> int:
     rows = [
         (s["video_id"], s["view_count"], s["like_count"], s["comment_count"])
         for s in stats
