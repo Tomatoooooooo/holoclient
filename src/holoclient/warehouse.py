@@ -30,8 +30,18 @@ CREATE TABLE IF NOT EXISTS video_stats (
 """
 
 COLS = [
-    "id", "title", "type", "status", "channel_id", "channel_name", "topic_id",
-    "duration", "published_at", "available_at", "start_actual", "end_actual",
+    "id",
+    "title",
+    "type",
+    "status",
+    "channel_id",
+    "channel_name",
+    "topic_id",
+    "duration",
+    "published_at",
+    "available_at",
+    "start_actual",
+    "end_actual",
 ]
 
 

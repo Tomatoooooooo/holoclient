@@ -10,6 +10,7 @@ from holoclient.http import RateLimiter, make_session
 YT_URL = "https://www.googleapis.com/youtube/v3/videos"
 MAX_IDS = 50  # videos.list accepts up to 50 ids per call, 1 quota unit each
 
+
 def _int(value: str | None) -> int | None:
     return int(value) if value is not None else None
 

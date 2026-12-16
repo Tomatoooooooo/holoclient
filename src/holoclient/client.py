@@ -14,13 +14,14 @@ logger = logging.getLogger(__name__)
 BASE_URL = "https://holodex.net/api/v2"
 PAGE_LIMIT = 50  # Holodex's max page size
 
+
 class HolodexClient:
     def __init__(
-            self,
-            api_key: str | None = None,
-            *,
-            session: requests.Session | None = None,
-            min_interval: float = 0.5,
+        self,
+        api_key: str | None = None,
+        *,
+        session: requests.Session | None = None,
+        min_interval: float = 0.5,
     ) -> None:
         key = api_key or os.environ.get("HOLODEX_API_KEY")
         if not key:
@@ -31,7 +32,7 @@ class HolodexClient:
 
     def _get(self, path: str, **params: Any) -> Any:
         self.limiter.wait()
-        resp = self.session.get(f"{BASE_URL}{path}",params = params, timeout = 30)
+        resp = self.session.get(f"{BASE_URL}{path}", params=params, timeout=30)
         resp.raise_for_status()
 
         return resp.json()
