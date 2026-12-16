@@ -14,6 +14,9 @@ dependencies = [
     "requests>=2.34.2",
 ]
 
+[project.scripts]
+holoclient = "holoclient.cli:main"
+
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14.0"]
 build-backend = "uv_build"
@@ -31,3 +34,12 @@ dev = [
     "ruff>=0.17.7",
     "types-requests>=2.33.0.20261030",
 ]
+
+[tool.ruff]                    # D3
+line-length = 88
+
+[tool.ruff.lint]
+extend-select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]      # D3
+testpaths = ["tests"]

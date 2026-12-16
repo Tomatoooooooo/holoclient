@@ -8,3 +8,4 @@ dist/
 .mypy_cache/
 validator.qmd
 fixtures/
+.vscode/
